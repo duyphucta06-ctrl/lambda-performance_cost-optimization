@@ -11,7 +11,7 @@
 ## Ràng buộc AWS Learner Lab
 - **Region:** `us-east-1`
 - **IAM Role:** `LabRole` / `LabInstanceProfile` (không tự tạo IAM User/Role)
-- **Tagging:** `Project: Lambda-Optimization`, `Owner: DuyPhuc` (hoặc `Phạm Như Thuần` theo người tạo tài nguyên)
+- **Tagging:** `Project: Lambda-Optimization`, `Owner: DuyPhuc`
 
 ## Cấu trúc thư mục
 - `docs/`: Sơ đồ kiến trúc (`.drawio`, `.png`), kế hoạch benchmark, tài liệu báo cáo.
