@@ -1,3 +1,4 @@
+// Reviewed and verified by Pham Nhu Thuan: Java 21 SHA-256 + static init block
 import com.amazonaws.services.lambda.runtime.Context;
 import com.amazonaws.services.lambda.runtime.RequestHandler;
 

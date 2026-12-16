@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Verified by Pham Nhu Thuan: LabRole, S3 /artifacts, PublishedVersions + Alias prod
 set -euo pipefail
 
 REGION="us-east-1"
