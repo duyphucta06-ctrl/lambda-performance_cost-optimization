@@ -1,0 +1,5 @@
+REPORT RequestId: 141526cb-68fc-4074-b290-1471eb16245a	Duration: 796.94 ms	Billed Duration: 1315 ms	Memory Size: 512 MB	Max Memory Used: 101 MB	Init Duration: 517.34 ms
+REPORT RequestId: 194c61f2-7dfe-4382-b56a-2eac50f4bba0	Duration: 792.05 ms	Billed Duration: 1258 ms	Memory Size: 512 MB	Max Memory Used: 101 MB	Init Duration: 465.50 ms
+REPORT RequestId: 703eea6d-e6f4-4141-afc2-30ed346f7054	Duration: 794.35 ms	Billed Duration: 1328 ms	Memory Size: 512 MB	Max Memory Used: 101 MB	Init Duration: 533.29 ms
+REPORT RequestId: 89334c51-a650-4359-bff8-64dc684e2591	Duration: 830.66 ms	Billed Duration: 1361 ms	Memory Size: 512 MB	Max Memory Used: 102 MB	Init Duration: 529.71 ms
+REPORT RequestId: 8e10eb64-8344-42c3-98c1-b98682d8f06f	Duration: 788.22 ms	Billed Duration: 1277 ms	Memory Size: 512 MB	Max Memory Used: 101 MB	Init Duration: 488.27 ms
