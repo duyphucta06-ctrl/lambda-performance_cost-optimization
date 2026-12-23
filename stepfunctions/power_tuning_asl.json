@@ -1,0 +1,35 @@
+{
+  "Comment": "AWS Lambda Power Tuning State Machine (Learner Lab LabRole Compatible, MaxConcurrency=1 <= 10)",
+  "StartAt": "RunPowerValues",
+  "States": {
+    "RunPowerValues": {
+      "Type": "Map",
+      "ItemsPath": "$.powerValues",
+      "MaxConcurrency": 1,
+      "Parameters": {
+        "targetFunction.$": "$.targetFunction",
+        "arch.$": "$.arch",
+        "memoryMb.$": "$$.Map.Item.Value",
+        "numRuns.$": "$.numRuns",
+        "iterations.$": "$.iterations"
+      },
+      "Iterator": {
+        "StartAt": "ExecuteAtMemory",
+        "States": {
+          "ExecuteAtMemory": {
+            "Type": "Task",
+            "Resource": "${EXECUTOR_ARN}",
+            "End": true
+          }
+        }
+      },
+      "ResultPath": "$.results",
+      "Next": "OptimizeAndRestore"
+    },
+    "OptimizeAndRestore": {
+      "Type": "Task",
+      "Resource": "${OPTIMIZER_ARN}",
+      "End": true
+    }
+  }
+}
