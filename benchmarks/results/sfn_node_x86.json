@@ -1,0 +1,85 @@
+{
+    "target_function": "lambda-opt-node-x86",
+    "arch": "x86_64",
+    "timestamp_utc": "2026-12-23T10:44:30.779976Z",
+    "restored_memory_mb": 512,
+    "recommendations": {
+        "cost_optimized": {
+            "memory_mb": 1024,
+            "warm_duration_ms": 1067.48,
+            "cost_per_1m_usd": 18.0
+        },
+        "speed_optimized": {
+            "memory_mb": 1769,
+            "warm_duration_ms": 639.11,
+            "cost_per_1m_usd": 18.6176
+        },
+        "balanced": {
+            "memory_mb": 1024,
+            "warm_duration_ms": 1067.48,
+            "cost_per_1m_usd": 18.0
+        }
+    },
+    "all_results": [
+        {
+            "memory_mb": 128,
+            "arch": "x86_64",
+            "cold_init_ms": 191.51,
+            "cold_restore_ms": 0.0,
+            "cold_duration_ms": 10694.36,
+            "cold_end_to_end_ms": 10885.87,
+            "warm_duration_avg_ms": 9688.64,
+            "warm_billed_avg_ms": 9689.0,
+            "max_mem_used_mb": 81,
+            "warm_cost_per_1m_usd": 20.3855
+        },
+        {
+            "memory_mb": 256,
+            "arch": "x86_64",
+            "cold_init_ms": 178.16,
+            "cold_restore_ms": 0.0,
+            "cold_duration_ms": 5016.43,
+            "cold_end_to_end_ms": 5194.59,
+            "warm_duration_avg_ms": 4703.58,
+            "warm_billed_avg_ms": 4704.0,
+            "max_mem_used_mb": 82,
+            "warm_cost_per_1m_usd": 19.8
+        },
+        {
+            "memory_mb": 512,
+            "arch": "x86_64",
+            "cold_init_ms": 150.61,
+            "cold_restore_ms": 0.0,
+            "cold_duration_ms": 2456.43,
+            "cold_end_to_end_ms": 2607.04,
+            "warm_duration_avg_ms": 2283.0,
+            "warm_billed_avg_ms": 2283.67,
+            "max_mem_used_mb": 81,
+            "warm_cost_per_1m_usd": 19.2306
+        },
+        {
+            "memory_mb": 1024,
+            "arch": "x86_64",
+            "cold_init_ms": 130.47,
+            "cold_restore_ms": 0.0,
+            "cold_duration_ms": 1130.94,
+            "cold_end_to_end_ms": 1261.41,
+            "warm_duration_avg_ms": 1067.48,
+            "warm_billed_avg_ms": 1068.0,
+            "max_mem_used_mb": 81,
+            "warm_cost_per_1m_usd": 18.0
+        },
+        {
+            "memory_mb": 1769,
+            "arch": "x86_64",
+            "cold_init_ms": 152.92,
+            "cold_restore_ms": 0.0,
+            "cold_duration_ms": 681.81,
+            "cold_end_to_end_ms": 834.73,
+            "warm_duration_avg_ms": 639.11,
+            "warm_billed_avg_ms": 639.67,
+            "max_mem_used_mb": 81,
+            "warm_cost_per_1m_usd": 18.6176
+        }
+    ]
+}
