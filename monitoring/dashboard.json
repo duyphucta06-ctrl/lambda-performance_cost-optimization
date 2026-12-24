@@ -1,0 +1,81 @@
+{
+  "widgets": [
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Lambda Invocations (Sum)",
+        "region": "us-east-1",
+        "view": "timeSeries",
+        "stat": "Sum",
+        "period": 60,
+        "metrics": [
+          [ "AWS/Lambda", "Invocations", "FunctionName", "lambda-opt-java-nosnap", { "label": "java21-nosnap" } ],
+          [ "AWS/Lambda", "Invocations", "FunctionName", "lambda-opt-java-snapstart", { "label": "java21-snapstart" } ],
+          [ "AWS/Lambda", "Invocations", "FunctionName", "lambda-smoke-test-thuan", { "label": "python-smoke-test" } ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Lambda Duration - Average & p95 (ms)",
+        "region": "us-east-1",
+        "view": "timeSeries",
+        "period": 60,
+        "metrics": [
+          [ "AWS/Lambda", "Duration", "FunctionName", "lambda-opt-java-nosnap", { "stat": "Average", "label": "java21-nosnap (Avg)" } ],
+          [ "AWS/Lambda", "Duration", "FunctionName", "lambda-opt-java-nosnap", { "stat": "p95", "label": "java21-nosnap (p95)" } ],
+          [ "AWS/Lambda", "Duration", "FunctionName", "lambda-opt-java-snapstart", { "stat": "Average", "label": "java21-snapstart (Avg)" } ],
+          [ "AWS/Lambda", "Duration", "FunctionName", "lambda-opt-java-snapstart", { "stat": "p95", "label": "java21-snapstart (p95)" } ]
+        ],
+        "yAxis": { "left": { "label": "ms", "showUnits": false } }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Lambda Errors & Throttles (Sum)",
+        "region": "us-east-1",
+        "view": "timeSeries",
+        "stat": "Sum",
+        "period": 60,
+        "metrics": [
+          [ "AWS/Lambda", "Errors", "FunctionName", "lambda-opt-java-nosnap", { "label": "nosnap Errors" } ],
+          [ "AWS/Lambda", "Errors", "FunctionName", "lambda-opt-java-snapstart", { "label": "snapstart Errors" } ],
+          [ "AWS/Lambda", "Throttles", "FunctionName", "lambda-opt-java-nosnap", { "label": "nosnap Throttles" } ],
+          [ "AWS/Lambda", "Throttles", "FunctionName", "lambda-opt-java-snapstart", { "label": "snapstart Throttles" } ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Concurrent Executions (Max)",
+        "region": "us-east-1",
+        "view": "timeSeries",
+        "stat": "Maximum",
+        "period": 60,
+        "metrics": [
+          [ "AWS/Lambda", "ConcurrentExecutions", "FunctionName", "lambda-opt-java-nosnap", { "label": "java21-nosnap" } ],
+          [ "AWS/Lambda", "ConcurrentExecutions", "FunctionName", "lambda-opt-java-snapstart", { "label": "java21-snapstart" } ]
+        ]
+      }
+    }
+  ]
+}
