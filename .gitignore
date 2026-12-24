@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Private keys & Week 3 evidence logs
+*.pem
+*.key
+!evidence/week3/*.log
