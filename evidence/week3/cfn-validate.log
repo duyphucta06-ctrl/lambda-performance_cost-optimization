@@ -1,0 +1,40 @@
+{
+    "Parameters": [
+        {
+            "ParameterKey": "FunctionName",
+            "DefaultValue": "lambda-iac-tuning-thuan",
+            "NoEcho": false
+        },
+        {
+            "ParameterKey": "MemorySize",
+            "DefaultValue": "512",
+            "NoEcho": false
+        },
+        {
+            "ParameterKey": "LabRoleArn",
+            "NoEcho": false,
+            "Description": "ARN cua IAM LabRole co san trong AWS Academy Learner Lab"
+        },
+        {
+            "ParameterKey": "Timeout",
+            "DefaultValue": "30",
+            "NoEcho": false
+        },
+        {
+            "ParameterKey": "ProjectTag",
+            "DefaultValue": "Lambda-Optimization",
+            "NoEcho": false
+        },
+        {
+            "ParameterKey": "DurationP95ThresholdMs",
+            "DefaultValue": "2000",
+            "NoEcho": false
+        },
+        {
+            "ParameterKey": "OwnerTag",
+            "DefaultValue": "PhamNhuThuan",
+            "NoEcho": false
+        }
+    ],
+    "Description": "Lambda Performance & Cost Optimization Stack (Week 3 IaC). Su dung IAM LabRole co san qua tham so LabRoleArn (khong tu tao IAM Role).\n"
+}

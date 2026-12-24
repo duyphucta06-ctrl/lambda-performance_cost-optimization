@@ -1,0 +1,26 @@
+[
+    "lambda-tuning-week3-thuan",
+    "CREATE_COMPLETE",
+    [
+        {
+            "OutputKey": "FunctionArn",
+            "OutputValue": "arn:aws:lambda:us-east-1:986113798155:function:lambda-iac-tuning-thuan",
+            "Description": "ARN ham Lambda duoc tao boi CloudFormation"
+        },
+        {
+            "OutputKey": "ErrorsAlarmName",
+            "OutputValue": "lambda-iac-tuning-thuan-Errors-GE-1",
+            "Description": "Ten CloudWatch Alarm loi"
+        },
+        {
+            "OutputKey": "LogGroupName",
+            "OutputValue": "/aws/lambda/lambda-iac-tuning-thuan",
+            "Description": "Ten CloudWatch Log Group"
+        },
+        {
+            "OutputKey": "DurationP95AlarmName",
+            "OutputValue": "lambda-iac-tuning-thuan-Duration-P95-GT-2000ms",
+            "Description": "Ten CloudWatch Alarm Duration p95"
+        }
+    ]
+]

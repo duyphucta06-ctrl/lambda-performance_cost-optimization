@@ -1,0 +1,140 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  Lambda Performance & Cost Optimization Stack (Week 3 IaC).
+  Su dung IAM LabRole co san qua tham so LabRoleArn (khong tu tao IAM Role).
+
+Parameters:
+  LabRoleArn:
+    Type: String
+    Description: ARN cua IAM LabRole co san trong AWS Academy Learner Lab
+    AllowedPattern: '^arn:aws:iam::[0-9]{12}:role/.+$'
+  ProjectTag:
+    Type: String
+    Default: Lambda-Optimization
+  OwnerTag:
+    Type: String
+    Default: PhamNhuThuan
+  FunctionName:
+    Type: String
+    Default: lambda-iac-tuning-thuan
+  MemorySize:
+    Type: Number
+    Default: 512
+    AllowedValues: [256, 512, 1024, 1769, 2048]
+  Timeout:
+    Type: Number
+    Default: 30
+    MinValue: 3
+    MaxValue: 900
+  DurationP95ThresholdMs:
+    Type: Number
+    Default: 2000
+
+Resources:
+  TuningLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${FunctionName}'
+      RetentionInDays: 7
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectTag
+        - Key: Owner
+          Value: !Ref OwnerTag
+
+  TuningFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: TuningLogGroup
+    Properties:
+      FunctionName: !Ref FunctionName
+      Description: Serverless tuning template deployed via CloudFormation using LabRole
+      Runtime: python3.12
+      Handler: index.handler
+      Role: !Ref LabRoleArn
+      MemorySize: !Ref MemorySize
+      Timeout: !Ref Timeout
+      Environment:
+        Variables:
+          PROJECT: !Ref ProjectTag
+          OWNER: !Ref OwnerTag
+      Code:
+        ZipFile: |
+          import hashlib, json, time
+          def handler(event, context):
+              iters = int(event.get("iterations", 50000)) if isinstance(event, dict) else 50000
+              t0 = time.perf_counter()
+              data = b"lambda-iac-tuning"
+              for _ in range(iters):
+                  data = hashlib.sha256(data).digest()
+              return {
+                  "statusCode": 200,
+                  "body": json.dumps({
+                      "iterations": iters,
+                      "elapsed_ms": round((time.perf_counter() - t0) * 1000, 2),
+                      "digest": data.hex()[:16]
+                  })
+              }
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectTag
+        - Key: Owner
+          Value: !Ref OwnerTag
+
+  ErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub '${FunctionName}-Errors-GE-1'
+      AlarmDescription: Canh bao loi >= 1 trong 1 phut
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref TuningFunction
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectTag
+        - Key: Owner
+          Value: !Ref OwnerTag
+
+  DurationP95Alarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub '${FunctionName}-Duration-P95-GT-${DurationP95ThresholdMs}ms'
+      AlarmDescription: Canh bao Duration p95 vuot nguong cau hinh
+      Namespace: AWS/Lambda
+      MetricName: Duration
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref TuningFunction
+      ExtendedStatistic: p95
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: !Ref DurationP95ThresholdMs
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectTag
+        - Key: Owner
+          Value: !Ref OwnerTag
+
+Outputs:
+  FunctionArn:
+    Description: ARN ham Lambda duoc tao boi CloudFormation
+    Value: !GetAtt TuningFunction.Arn
+  LogGroupName:
+    Description: Ten CloudWatch Log Group
+    Value: !Ref TuningLogGroup
+  ErrorsAlarmName:
+    Description: Ten CloudWatch Alarm loi
+    Value: !Ref ErrorsAlarm
+  DurationP95AlarmName:
+    Description: Ten CloudWatch Alarm Duration p95
+    Value: !Ref DurationP95Alarm
