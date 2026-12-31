@@ -14,7 +14,7 @@
 | 3 | Không tự tạo IAM Role mới (tương thích Learner Lab) | ✅ PASS | 6/6 hàm Lambda dự án, Step Functions và CloudFormation stack `lambda-tuning-week3-thuan` đều dùng `arn:aws:iam::986113798155:role/LabRole`; `validate-template` không yêu cầu `CAPABILITY_IAM`. |
 | 4 | Gắn tag chuẩn (`Project`, `Owner`) | ✅ PASS | Toàn bộ 6/6 hàm Lambda dự án và `LambdaPowerTuning-Serverless` đều có `Project=Lambda-Optimization` và `Owner=PhamNhuThuan`. |
 | 5 | Giới hạn Concurrency & tránh chi phí nền | ✅ PASS (lưu ý) | `stepfunctions/power_tuning_asl.json` đặt `MaxConcurrency: 1` (≤ 10); Provisioned Concurrency = `0` (`[]`) trên 6/6 hàm. Chưa đặt Reserved Concurrency riêng (account limit `400`, `UnreservedConcurrentExecutions: 400`). |
-| 6 | S3 Block Public Access (Account & Bucket) | ⚠️ WARN | Cả account lẫn bucket `lambda-opt-duyphuc-2026` trả về `NoSuchPublicAccessBlockConfiguration` (chưa bật cấu hình chặn mặc định). Chưa tự bật trên bucket dùng chung của nhóm — cần trao đổi chủ bucket (Duy Phúc) xác nhận trước khi bật. |
+| 6 | S3 Block Public Access (Account & Bucket) | ✅ PASS | **Cập nhật Tuần 4 (2026-12-31):** Đã bật đủ 4 cờ (`BlockPublicAcls`, `IgnorePublicAcls`, `BlockPublicPolicy`, `RestrictPublicBuckets` = `true`) cho bucket `lambda-opt-duyphuc-2026` qua Console (`Block all public access: On`) và xác nhận bằng CLI `get-public-access-block`. Minh chứng: [`evidence/week4/s3-bpa-enabled.png`](../evidence/week4/s3-bpa-enabled.png), [`evidence/week4/s3-bpa-enabled.json`](../evidence/week4/s3-bpa-enabled.json), script [`scripts/fix_s3_block_public_access.sh`](../scripts/fix_s3_block_public_access.sh). *(Lưu ý: đã xử lý ở cấp bucket; cấp account chưa kiểm tra/bật lại trong đợt cập nhật này.)* |
 | 7 | Tách bạch tài nguyên hệ thống AWS Academy | ℹ️ N/A | `FunctionCount: 11` gồm 6 hàm dự án + 5 hàm hệ thống (`RoleCreationFunction`, `RedshiftOverwatch`, `ModLabRole`, `RedshiftEventSubscription`, `MainMonitoringFunction`) bị explicit deny bởi `policy/Pvoclabs1`. |
 
 ## 2. Danh sách hàm Lambda dự án đã kiểm toán (6/6)
@@ -37,6 +37,6 @@
 
 ## 4. Khuyến nghị tiếp theo (Tuần 4 / Production)
 
-1. Xác nhận với chủ bucket `lambda-opt-duyphuc-2026` để bật đủ 4 cờ S3 Block Public Access (nếu không phục vụ web tĩnh công khai).
+1. ~~Xác nhận với chủ bucket `lambda-opt-duyphuc-2026` để bật đủ 4 cờ S3 Block Public Access~~ — **Đã hoàn tất ở cấp bucket (Tuần 4, 2026-12-31)**; cân nhắc kiểm tra/bật thêm S3 Block Public Access ở **cấp account** nếu chính sách Learner Lab cho phép.
 2. Cân nhắc đặt `ReservedConcurrentExecutions: 10` cho các hàm benchmark nhằm khóa chặt trần mở rộng ở cấp hàm.
 3. Trong môi trường thật (ngoài Learner Lab), tách IAM Role theo nguyên tắc **least privilege** riêng cho Executor, Optimizer, Step Functions và CloudFormation thay vì dùng chung `LabRole`.
