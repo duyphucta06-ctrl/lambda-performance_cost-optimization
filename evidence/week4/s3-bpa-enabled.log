@@ -1,0 +1,12 @@
+~ $ aws s3api get-public-access-block \
+>   --bucket lambda-opt-duyphuc-2026 \
+>   --region us-east-1
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+~ $ 
