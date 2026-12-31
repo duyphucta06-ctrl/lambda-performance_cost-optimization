@@ -1,0 +1,44 @@
+============================================================
+WEEK 4 END-TO-END INTEGRATION TEST (ACCOUNT THUAN)
+Account ID : 986113798155 | Region: us-east-1
+UTC Time   : Thu Dec 31 08:40:39 PM UTC 2026
+============================================================
+  PASS: Account ID dung: 986113798155
+
+[1/5] Kiem tra CloudFormation Stack & Step Functions...
+  PASS: Stack lambda-tuning-week3-thuan = CREATE_COMPLETE
+  PASS: StateMachine LambdaPowerTuning-Serverless = ACTIVE
+
+[2/5] Kiem tra 6 ham Lambda du an (LabRole, Tags, PC=0)...
+  PASS: lambda-opt-java-nosnap | Role=LabRole | PC=0 | Tags={"Owner":"PhamNhuThuan","Project":"Lambda-Optimization"}
+  PASS: lambda-opt-java-snapstart | Role=LabRole | PC=0 | Tags={"Owner":"PhamNhuThuan","Project":"Lambda-Optimization"}
+  PASS: lambda-smoke-test-thuan | Role=LabRole | PC=0 | Tags={"Owner":"PhamNhuThuan","Project":"Lambda-Optimization"}
+  PASS: power-tuning-executor | Role=LabRole | PC=0 | Tags={"Owner":"PhamNhuThuan","Project":"Lambda-Optimization"}
+  PASS: power-tuning-optimizer | Role=LabRole | PC=0 | Tags={"Owner":"PhamNhuThuan","Project":"Lambda-Optimization"}
+  PASS: lambda-iac-tuning-thuan | Role=LabRole | PC=0 | Tags={"Owner":"PhamNhuThuan","Project":"Lambda-Optimization","aws:cloudformation:logical-id":"TuningFunction","aws:cloudformation:stack-id":"arn:aws:cloudformation:us-east-1:986113798155:stack/lambda-tuning-week3-thuan/fa79ad80-ff79-11f1-8e10-0affd444728f","aws:cloudformation:stack-name":"lambda-tuning-week3-thuan"}
+
+[3/5] Kiem tra Java 21 SnapStart (lambda-opt-java-snapstart | Alias: prod)...
+  PASS: Alias 'prod' tro toi version: 7
+  PASS: Runtime=java21 | Memory=512MB | ApplyOn=PublishedVersions | OptimizationStatus=On | State=Active
+
+[4/5] Kiem tra CloudWatch Dashboard & 2 Alarms (OK)...
+  PASS: Dashboard Lambda-Optimization-Dashboard | Widgets=4
+  PASS: Alarm Lambda-Java21-Errors-GE-1 = OK
+  PASS: Alarm Lambda-Java21-Duration-P95-GT-2000ms = OK
+  (Danh sach tat ca Alarms hien co trong us-east-1):
+----------------------------------------------------------
+|                     DescribeAlarms                     |
++--------------------------------------------------+-----+
+|  Lambda-Java21-Duration-P95-GT-2000ms            |  OK |
+|  Lambda-Java21-Errors-GE-1                       |  OK |
+|  lambda-iac-tuning-thuan-Duration-P95-GT-2000ms  |  OK |
+|  lambda-iac-tuning-thuan-Errors-GE-1             |  OK |
++--------------------------------------------------+-----+
+
+[5/5] Kiem tra S3 Block Public Access cap bucket (lambda-opt-duyphuc-2026)...
+  PASS: Bucket lambda-opt-duyphuc-2026 bat du 4 co BPA = true
+
+============================================================
+TONG KET: PASS=15 | FAIL=0
+[✓] INTEGRATION TEST PASSED 100%!
+============================================================
