@@ -1,0 +1,78 @@
+============================================================
+WEEK 4 END-TO-END INTEGRATION TEST (ACCOUNT PHUC)
+Account ID : 381491929808 | Region: us-east-1
+UTC Time   : Thu Dec 31 09:15:27 AM UTC 2026
+============================================================
+
+[1/4] Kiem tra ha tang VPC Tuan 1...
+  PASS: VPC=vpc-00026c67a48a9d582 | Subnets=2
+
+[2/4] Kiem tra 7 ham Lambda du an (LabRole, Tags, PC=0)...
+  PASS: lambda-opt-py-x86 | Role=LabRole | PC=0 | Tags={"Owner":"DuyPhuc","Project":"Lambda-Optimization"}
+  PASS: lambda-opt-py-arm64 | Role=LabRole | PC=0 | Tags={"Owner":"DuyPhuc","Project":"Lambda-Optimization"}
+  PASS: lambda-opt-node-x86 | Role=LabRole | PC=0 | Tags={"Owner":"DuyPhuc","Project":"Lambda-Optimization"}
+  PASS: lambda-opt-py-heavy | Role=LabRole | PC=0 | Tags={"Owner":"DuyPhuc","Project":"Lambda-Optimization"}
+  PASS: lambda-opt-py-vpc | Role=LabRole | PC=0 | Tags={"Owner":"DuyPhuc","Project":"Lambda-Optimization"}
+  PASS: power-tuning-executor | Role=LabRole | PC=0 | Tags={"Owner":"DuyPhuc","Project":"Lambda-Optimization"}
+  PASS: power-tuning-optimizer | Role=LabRole | PC=0 | Tags={"Owner":"DuyPhuc","Project":"Lambda-Optimization"}
+
+[3/4] Smoke invoke 3 ham dai dien (Python arm64, Node.js, VPC Lambda)...
+  PASS: lambda-opt-py-arm64 -> {"statusCode": 200, "body": {"runtime": "python-3.12.16", "arch": "aarch64", "function_name": "lambda-opt-py-arm64", "memory_mb": 512, "request_id": "5c35df96-d102-4d40-8bab-efc69a0d51d8", "cold_start": true, "iterations": 50000, "compute_ms": 117.21, "hash_prefix": "444be7e19572e29d", "region": "us-east-1"}}
+  PASS: lambda-opt-node-x86 -> {"statusCode":200,"body":{"runtime":"nodejs-v20.20.2","arch":"x64","function_name":"lambda-opt-node-x86","memory_mb":512,"request_id":"8d1749b2-997e-46a5-be98-c51da1b2a752","cold_start":true,"iterations":50000,"compute_ms":698.531,"hash_prefix":"444be7e19572e29d","region":"us-east-1"}}
+  PASS: lambda-opt-py-vpc -> {"statusCode": 200, "body": {"runtime": "python-3.12.16", "arch": "x86_64", "function_name": "lambda-opt-py-vpc", "memory_mb": 512, "request_id": "8d82e4e2-3393-42ee-9cb6-4be07125b377", "cold_start": true, "iterations": 50000, "compute_ms": 128.246, "hash_prefix": "444be7e19572e29d", "region": "us-east-1"}}
+
+[4/4] End-to-End Step Functions Power Tuning Smoke Run (512MB, 1024MB | MaxConcurrency=1)...
+  StepFunctions Status: RUNNING (09:16:01 UTC)
+  StepFunctions Status: RUNNING (09:16:07 UTC)
+  StepFunctions Status: SUCCEEDED (09:16:13 UTC)
+{
+    "target_function": "lambda-opt-py-arm64",
+    "arch": "arm64",
+    "timestamp_utc": "2026-12-31T09:16:08.868936Z",
+    "restored_memory_mb": 512,
+    "recommendations": {
+        "cost_optimized": {
+            "memory_mb": 512,
+            "warm_duration_ms": 124.12,
+            "cost_per_1m_usd": 1.0333
+        },
+        "speed_optimized": {
+            "memory_mb": 1024,
+            "warm_duration_ms": 69.03,
+            "cost_per_1m_usd": 1.1333
+        },
+        "balanced": {
+            "memory_mb": 512,
+            "warm_duration_ms": 124.12,
+            "cost_per_1m_usd": 1.0333
+        }
+    },
+    "all_results": [
+        {
+            "memory_mb": 512,
+            "arch": "arm64",
+            "cold_init_ms": 105.33,
+            "cold_restore_ms": 0.0,
+            "cold_duration_ms": 132.86,
+            "cold_end_to_end_ms": 238.19,
+            "warm_duration_avg_ms": 124.12,
+            "warm_billed_avg_ms": 125.0,
+            "max_mem_used_mb": 37,
+            "warm_cost_per_1m_usd": 1.0333
+        },
+        {
+            "memory_mb": 1024,
+            "arch": "arm64",
+            "cold_init_ms": 106.82,
+            "cold_restore_ms": 0.0,
+            "cold_duration_ms": 63.89,
+            "cold_end_to_end_ms": 170.71,
+            "warm_duration_avg_ms": 69.03,
+            "warm_billed_avg_ms": 70.0,
+            "max_mem_used_mb": 37,
+            "warm_cost_per_1m_usd": 1.1333
+        }
+    ]
+}
+
+[✓] INTEGRATION TEST PASSED 100%!

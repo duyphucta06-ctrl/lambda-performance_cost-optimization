@@ -226,3 +226,4 @@ __marimo__/
 *.pem
 *.key
 !evidence/week3/*.log
+!evidence/week4/*.log

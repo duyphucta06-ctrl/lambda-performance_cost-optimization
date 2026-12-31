@@ -1,0 +1,32 @@
+============================================================
+WEEK 4 RESOURCE CLEANUP (ACCOUNT PHUC)
+Account ID : 381491929808 | Region: us-east-1
+UTC Time   : Thu Dec 31 11:00:33 AM UTC 2026
+============================================================
+
+[1/5] Xoa Step Functions State Machine...
+  Deleted: LambdaPowerTuning-Serverless
+
+[2/5] Xoa 7 ham Lambda du an (giu nguyen 5 ham he thong AWS Academy)...
+  Skip Lambda: lambda-opt-py-vpc
+  Skip Lambda: lambda-opt-py-x86
+  Skip Lambda: lambda-opt-py-arm64
+  Skip Lambda: lambda-opt-node-x86
+  Skip Lambda: lambda-opt-py-heavy
+  Skip Lambda: power-tuning-executor
+  Skip Lambda: power-tuning-optimizer
+
+[3/5] Cho AWS giai phong Hyperplane ENI cua lambda-opt-py-vpc (toi da 3 phut)...
+  Check 1/18: ENIs con lai trong vpc-00026c67a48a9d582 = 0
+
+[4/5] Xoa Route Tables, IGW, Subnets va VPC (vpc-00026c67a48a9d582)...
+  Deleted Subnet: subnet-06c30269b2f2e04c4
+  Deleted Subnet: subnet-0c817ce24b7988301
+  Deleted VPC: vpc-00026c67a48a9d582
+
+[5/5] Xac minh hau don dep (Post-Cleanup Verification)...
+  Remaining StepFunctions: 
+  Remaining Lambdas      : ModLabRole	RedshiftEventSubscription	RedshiftOverwatch	RoleCreationFunction	MainMonitoringFunction
+  Remaining Project VPC  : 
+
+[✓] CLEANUP COMPLETED 100%!
