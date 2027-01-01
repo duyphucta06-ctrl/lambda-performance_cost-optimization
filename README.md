@@ -19,3 +19,5 @@
 - `lambdas/`: Mã nguồn các hàm AWS Lambda (Memory Tuning, VPC vs Non-VPC, SnapStart).
 - `benchmarks/`: Script chạy đo đạc hiệu năng & dữ liệu kết quả.
 - `evidence/`: Ảnh chụp màn hình minh chứng Console/CloudShell theo từng tuần.
+- **Video Demo (≤ 10 phút):** https://youtu.be/PciAmRckvqs
+- **Báo cáo Tổng kết Cuối khóa:** [docs/BaoCaoTongKet_CuoiKhoa.md](docs/BaoCaoTongKet_CuoiKhoa.md)
