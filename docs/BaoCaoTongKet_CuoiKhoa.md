@@ -83,7 +83,7 @@ Hệ thống đánh giá đồng nhất 1 tác vụ CPU-bound (**băm SHA-256 `2
   - **Account Thuần (`9861-1379-8155`, `01/01/2027 06:06 UTC`, `evidence/week4/cleanup-thuan.log`):** Đã thực thi `scripts/cleanup_thuan.sh` xóa sạch CloudFormation stack `lambda-tuning-week3-thuan`, CloudWatch Dashboard và Alarms, State Machine `LambdaPowerTuning-Serverless`, 5 hàm Lambda độc lập + Log Groups, và S3 bucket `lambda-opt-duyphuc-2026` (`Remaining Dashboards`, `Alarms`, `StepFunctions`, `S3 Buckets` đều trống; chỉ giữ nguyên stack và 5 hàm hệ thống AWS Academy).
 - **Tổng chi phí toàn khóa (4 tuần):**
   - Account `3814-9192-9808` (Phúc): **`$0.00 / $50.00`** (`evidence/week4/03-billing-final-phuc.png`).
-  - Account `9861-1379-8155` (Thuần): **`$0.00 / $50.00`** (`evidence/week4/03-billing-final-thuan.png`).
+  - Account `9861-1379-8155` (Thuần): **`$0.30 / $50.00`** (`evidence/week4/03-billing-final-thuan.png`).
 
 ---
 
