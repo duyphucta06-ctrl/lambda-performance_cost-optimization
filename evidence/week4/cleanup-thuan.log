@@ -1,0 +1,82 @@
+============================================================
+WEEK 4 RESOURCE CLEANUP (ACCOU========================================================UTC Time   : Fri Jan  1 06:06:27 AM UTC 2027
+==============================================UTC Time   : Fri Jan  1 06:06:27 AM UTC 2027
+===============================  Dang cho stack xoa hoan tat...
+  Deleted Stack: lambda-tuning-week3-thuan
+
+[2/6] Xoa CloudWatch Dashboard & 2 Alarms...
+  Deleted Dashboard: Lambda-Optimization-Dashboard
+  Deleted Alarms: Lambda-Java21-Errors-GE-1 Lambda-Java21-Duration-P95-GT-2000ms
+
+[3/6] Xoa  Deleted Alarms: Lambda-Java21-E  Deleted: LambdaPowerTuning-Serverless
+
+[4/6] Xoa 5 ham Lambda du an (giu nguyen 5 ham he   Deleted: LambdaPower{
+    "StatusCode": 204
+}
+  Deleted Lambda: lambda-opt-java-nosnap
+  Deleted LogGroup: /aws/lambda/lambda-opt-java-nosnap
+{
+    "StatusCode": 204
+}
+  Deleted Lambda: lambda-opt-java-snapstart
+  Deleted LogGroup: /aws/lambda/lambda-opt-java-snapstart
+{
+    "StatusCode": 204
+}
+  Deleted Lambda: lambda-smoke-test-thuan
+  Deleted LogGroup: /aws/lambda/lambda-smoke-test-thuan
+{
+    "StatusCode": 204
+}
+  Deleted Lambda: power-tuning-executor
+  Deleted LogGroup: /aws/lambda/power-tuning-executor
+{
+    "StatusCode": 204
+}
+  Deleted Lambda: power-tuning-optimizer
+  Deleted LogGroup: /aws/lambda/power-tuning-optimizer
+
+[5/6] Xoa sach object (ke ca versio  Deleted LogGroup: /aws/lambda/power-tuning-opt{
+    "BucketArn": "arn:aws:s3:::lambda-opt-duyphuc-2026",
+    "BucketRegion": "us-east-1",{
+    "BucketArn": "arn:aws:s3:::delete: s3://lambda-opt-duyphuc-2026/artifacts/java21-sha256-handler.zip
+delete: s3://lambda-opt-duyphuc-2026/index.html
+  Deleted Bucket: lambda-opt-duyphuc-2026
+
+[6/6] Xac minh hau don dep (Post-Cleanup Verific  Deleted   Remaining CFN Stacks   : c240753a6036346l19017005t1w986113798155
+  Remaining Dashboards   : 
+  Remaining Alarms       : 
+  Remaining StepFunctions: LambdaPowerTuning-Serverless
+  Remaining Lambdas      : RoleCreationFunction	RedshiftOverwatch	ModLabRole	RedshiftEventS  Remaining Lambdas      : RoleCrea  Remaining S3 Buckets   : 
+
+[✓] CLEANUP COMPLETED 100%!
+cription	MainMonitoringFunction
+  Remaining S3 Buckets   : 
+
+[✓] CLEANUP COMPLETED 100%!
+~ $ aws sts get-caller-identity --query Account --output text
+986113798155
+~ $ echo "=== CFN STACKS ==="
+=== CFN STACKS ===
+~ $ aws cloudformation list-stacks --region us-east-1 --stack-status-filter CREATE_COMPLETE UPDATE_COMPLETE DELETE_IN_PROGRESS --query 'StackSummaries[].StackName' --output text
+c240753a6036346l19017005t1w986113798155
+~ $ echo "=== DASHBOARDS ==="
+=== DASHBOARDS ===
+~ $ aws cloudwatch list-dashboards --region us-east-1 --query 'DashboardEntries[].DashboardName' --output text
+~ $ echo "=== ALARMS ==="
+=== ALARMS ===
+~ $ aws cloudwatch describe-alarms --region us-east-1 --query 'MetricAlarms[].AlarmName' --output text
+~ $ echo "=== STEP FUNCTIONS ==="
+=== STEP FUNCTIONS ===
+~ $ aws stepfunctions list-state-machines --region us-east-1 --query 'stateMachines[].[name,status]' --output text
+~ $ echo "=== LAMBDAS ==="
+=== LAMBDAS ===
+~ $ aws lambda list-functions --region us-east-1 --query 'Functions[].FunctionName' --output text
+RoleCreationFunction    RedshiftOverwatch       ModLabRole      RedshiftEventSubscription       MainMonitoringFunction
+~ $ echo "=== LOG GROUPS ==="
+=== LOG GROUPS ===
+~ $ aws logs describe-log-groups --region us-east-1 --query 'logGroups[].logGroupName' --output text
+/aws/lambda/RedshiftEventSubscription   /aws/lambda/RedshiftOverwatch   /aws/lambda/RoleCreationFunction
+~ $ echo "=== S3 BUCKETS ==="
+=== S3 BUCKETS ===
+~ $ aws s3 ls
